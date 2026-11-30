@@ -17,7 +17,7 @@ with tarfile.open(fileobj=io.BytesIO(tar)) as t:
     for m in t.getmembers():
         top = m.name.split('/')[0]
         if top in ('_build',) or m.name in ('CNAME', 'sitemap.xml', 'robots.txt', 'README.md'): continue
-        t.extract(m, DST)
+        t.extract(m, DST, filter='data')
 shutil.copy(os.path.join(DST, '_tools/kolita-demo.js'), os.path.join(DST, 'js/kolita-demo.js'))
 GA = re.compile(r'[ \t]*(<!--\s*Google tag \(gtag\.js\)\s*-->\s*)?<script async src="https://www\.googletagmanager\.com/gtag/js[^"]*"></script>\s*<script>\s*window\.dataLayer.*?</script>[ \t]*\n?', re.S)
 def rel(text, depth):
@@ -39,6 +39,7 @@ for root, dirs, files in os.walk(DST):
         p = os.path.join(root, f); r = os.path.relpath(p, DST); depth = r.count('/')
         t = open(p, encoding='utf-8').read()
         t = GA.sub('', t)
+        t = re.sub(r'[ \t]*<link rel="(?:canonical|alternate)"[^>]*>\n?', '', t)
         t = rel(t, depth)
         inj = '\n<meta name="robots" content="noindex, nofollow">\n<script src="%sjs/kolita-demo.js"></script>' % ('../' * depth)
         t = re.sub(r'<head[^>]*>', lambda m: m.group(0) + inj, t, count=1)
