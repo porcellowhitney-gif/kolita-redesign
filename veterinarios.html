@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-381DD74KP3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-381DD74KP3');
+</script>
+
+<title>Veterinarios — Kolita</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js" integrity="sha384-faMlYZUtkJj+Sh6Bmu/L0GzPcraRWN6CW+9RH3GUrK/Z0WS9tgaNNt0tHiLxsbdb" crossorigin="anonymous"></script>
+<script src="js/kolita-auth.js"></script>
+<script src="js/kolita-login.js"></script>
+<style>
+:root{
+  --bg:#FBFCFA; --soft:#EDF2EA; --mid:#7C9877; --deep:#556F51; --ink:#3C4A3A; --mut:#93A28F;
+  --line:#E4EAE1; --alert:#C87B5B;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito Sans',sans-serif;background:#F1F3EF;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 60px;color:var(--ink);}
+
+.top{max-width:520px;width:100%;display:flex;align-items:center;gap:8px;margin-bottom:18px;}
+.brand-k{width:32px;height:32px;flex-shrink:0;}
+.brand-name{font-family:'Quicksand',sans-serif;font-weight:700;font-size:18px;}
+.brand-tag{font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:1.3px;margin-left:2px;}
+.top a{margin-left:auto;font-size:12px;font-weight:800;color:var(--deep);text-decoration:none;}
+
+.wrap{max-width:520px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 14px 40px rgba(70,85,66,.08);}
+h1{font-family:'Fraunces',serif;font-size:23px;font-weight:700;}
+h2{font-family:'Fraunces',serif;font-size:18px;font-weight:700;margin-top:26px;}
+.sub{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.6;}
+.sub b{color:var(--deep);}
+
+.spinner{width:34px;height:34px;border:4px solid var(--soft);border-top-color:var(--mid);border-radius:50%;animation:spin .8s linear infinite;margin:24px auto;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+label{display:block;font-size:11px;font-weight:800;color:var(--deep);text-transform:uppercase;letter-spacing:.8px;margin:16px 0 6px;}
+input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-family:'Nunito Sans',sans-serif;font-size:14.5px;color:var(--ink);outline:none;transition:.2s;}
+input:focus,select:focus{border-color:var(--mid);}
+::placeholder{color:#C3CCC0;}
+.hint{font-size:11px;color:var(--mut);font-weight:600;margin-top:5px;line-height:1.5;}
+
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-family:'Nunito Sans',sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:18px;background:var(--mid);color:#fff;transition:.2s;}
+.btn:hover{background:var(--deep);}
+.btn:disabled{opacity:.55;cursor:default;}
+.btn-sec{background:#fff;border:1.5px solid var(--line);color:var(--mut);}
+.btn-sec:hover{background:var(--soft);color:var(--deep);}
+
+.tabs{display:flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:22px;}
+.tab{flex:1;padding:11px 6px;border:none;border-radius:11px;background:none;font-family:'Nunito Sans',sans-serif;font-size:12.5px;font-weight:800;color:var(--mut);cursor:pointer;line-height:1.3;}
+.tab.active{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(70,85,66,.10);}
+.beneficios{list-style:none;margin:16px 0 4px;display:flex;flex-direction:column;gap:9px;}
+.beneficios li{position:relative;padding-left:27px;font-size:13px;font-weight:600;line-height:1.5;color:var(--ink);}
+.beneficios li::before{content:'✓';position:absolute;left:0;top:0;width:19px;height:19px;background:var(--mid);color:#fff;border-radius:50%;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.paso{font-size:10.5px;font-weight:800;color:var(--mid);text-transform:uppercase;letter-spacing:1.4px;}
+.tipo-row{display:flex;gap:8px;}
+.tipo-btn{flex:1;padding:12px 8px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-family:'Nunito Sans',sans-serif;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;transition:.2s;line-height:1.3;}
+.tipo-btn.active{border-color:var(--mid);background:var(--soft);color:var(--deep);}
+.note{font-size:12px;color:var(--mut);font-weight:600;line-height:1.65;margin-top:18px;background:var(--soft);border-radius:14px;padding:14px 16px;}
+.note b{color:var(--deep);}
+.estado{text-align:center;padding:10px 4px;}
+.estado .ico{font-size:42px;}
+
+.who{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:13px;padding:10px 13px;margin-bottom:18px;font-size:11.5px;font-weight:700;color:var(--deep);}
+.who span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.who button{background:none;border:none;color:var(--mut);font-size:11.5px;font-weight:800;cursor:pointer;font-family:'Nunito Sans',sans-serif;text-decoration:underline;flex:none;}
+
+/* cifras */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:28px;color:var(--deep);line-height:1.1;}
+.stat span{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;}
+
+/* enlace del veterinario */
+.enlace{margin-top:14px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;}
+.enlace img{width:96px;height:96px;flex:none;border-radius:10px;border:1px solid var(--line);background:#fff;}
+.enlace-info{flex:1;min-width:0;}
+.enlace-cod{font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:1px;}
+.enlace-cod strong{display:block;font-family:'Fraunces',serif;font-size:22px;color:var(--deep);letter-spacing:3px;margin-top:2px;}
+.enlace-url{font-size:11px;color:var(--mut);font-weight:700;margin-top:4px;word-break:break-all;}
+.acciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.chip{font-size:11px;font-weight:800;padding:8px 12px;border-radius:20px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:none;font-family:'Nunito Sans',sans-serif;}
+.chip-a{background:var(--mid);color:#fff;}
+.chip-b{background:var(--soft);color:var(--deep);}
+
+/* pacientes */
+.buscar{margin-top:12px;}
+.pet{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:12px;}
+.pet-top{display:flex;gap:12px;align-items:center;}
+.pet-photo{width:54px;height:54px;border-radius:14px;object-fit:cover;background:var(--soft);flex-shrink:0;}
+.pet-photo-ph{width:54px;height:54px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.pet-name{font-family:'Fraunces',serif;font-size:18px;font-weight:700;line-height:1.1;}
+.pet-sub{font-size:11.5px;color:var(--mut);font-weight:600;margin-top:2px;}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.fecha{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;}
+.fecha small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;}
+.fecha b{font-size:13px;color:var(--ink);}
+.fecha i{display:block;font-style:normal;font-size:10.5px;font-weight:800;margin-top:2px;color:var(--mut);}
+.fecha.pronto{border-color:#E8CDBE;background:#FDF7F3;}
+.fecha.pronto i{color:var(--alert);}
+.pet .acciones .chip{flex:1;justify-content:center;padding:10px 8px;}
+.vacio{text-align:center;padding:22px 8px;font-size:13px;color:var(--mut);line-height:1.65;}
+
+/* ventana para registrar */
+.modal{position:fixed;inset:0;background:rgba(60,74,58,.6);display:none;align-items:flex-end;justify-content:center;z-index:50;}
+.modal.show{display:flex;}
+.modal-box{background:var(--bg);border-radius:26px 26px 0 0;padding:24px 22px 30px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;}
+.modal-box h3{font-family:'Fraunces',serif;font-size:20px;}
+.err{background:#FDF7F3;border:1.5px solid #EAD4C9;color:#B0603F;border-radius:13px;padding:12px 14px;font-size:12.5px;font-weight:700;line-height:1.55;margin-top:14px;display:none;}
+.err.show{display:block;}
+
+.ver{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;margin-top:12px;}
+.ver input{width:auto;margin:0;}
+.lnk{display:block;width:100%;background:none;border:none;color:var(--deep);font-size:12.5px;font-weight:800;margin-top:16px;cursor:pointer;font-family:'Nunito Sans',sans-serif;text-align:center;line-height:1.5;text-decoration:underline;}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#fff;padding:12px 22px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;transition:.3s;z-index:60;max-width:90%;text-align:center;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <svg class="brand-k" viewBox="0 0 92 92"><rect x="2" y="2" width="88" height="88" rx="24" fill="#7C9877"/><path d="M32 24 L32 68" stroke="#FBFCFA" stroke-width="9" stroke-linecap="round"/><path d="M34 48 C 48 46, 58 36, 56 24" fill="none" stroke="#FBFCFA" stroke-width="9" stroke-linecap="round"/><path d="M34 48 C 48 52, 58 60, 62 70" fill="none" stroke="#DCE8D8" stroke-width="9" stroke-linecap="round"/></svg>
+  <span class="brand-name">kolita</span><span class="brand-tag">· veterinarios</span>
+  <a href="index.html">← Inicio</a>
+</div>
+
+<div class="wrap">
+  <div id="cargando"><div class="spinner"></div></div>
+
+  <!-- 1. Entrar -->
+  <div id="loginBox" style="display:none;"></div>
+
+  <!-- 2. Inscribirse -->
+  <div id="solicitud" style="display:none;">
+    <div class="who"><span class="whoEmail">—</span><button onclick="salir()">Salir</button></div>
+    <div class="paso">Paso 2 de 2 · Tus datos</div>
+    <h1 style="margin-top:6px;">🩺 Inscríbete como veterinario o clínica</h1>
+    <p class="sub">Con Kolita ves en un solo lugar a los peludos que atiendes, registras sus vacunas y desparasitaciones en segundos, y cada mes te llega la lista de quién necesita volver.</p>
+
+    <label>¿Quién se inscribe? *</label>
+    <div class="tipo-row" style="flex-wrap:wrap;">
+      <button type="button" class="tipo-btn" data-tipo="clinica" onclick="elegirTipo('clinica')" style="flex-basis:100%;">🏥 Clínica veterinaria</button>
+      <button type="button" class="tipo-btn" data-tipo="medico" onclick="elegirTipo('medico')">🩺 Médico veterinario</button>
+      <button type="button" class="tipo-btn" data-tipo="auxiliar" onclick="elegirTipo('auxiliar')">💉 Auxiliar o técnico</button>
+    </div>
+
+    <p class="hint" id="notaClinica" style="display:none;">La cuenta queda a nombre de la veterinaria. Inscríbela con el <b>correo de la clínica</b>, no con uno personal: así sigue siendo de ustedes aunque cambie el equipo. Si entraste con otro correo, toca <b>Salir</b> y vuelve a entrar con el de la clínica.</p>
+
+    <div id="campoMatricula" style="display:none;">
+      <label id="lblMatricula">Número de matrícula profesional *</label>
+      <input type="text" id="vMatricula" maxlength="30" placeholder="Ej: 12345">
+      <p class="hint">La verificamos en la consulta pública del Consejo Profesional de Medicina Veterinaria.</p>
+    </div>
+    <div id="campoDonde" style="display:none;">
+      <label id="lblDonde">¿Dónde trabajas o con qué veterinario? *</label>
+      <input type="text" id="vDonde" maxlength="120" placeholder="Ej: Clínica Patitas, con la Dra. Ríos">
+    </div>
+
+    <label id="lblNombre">Tu nombre o el de tu veterinaria *</label>
+    <input type="text" id="vNombre" maxlength="80" placeholder="Ej: Mario Ruiz · Vacunación a domicilio">
+    <label>Teléfono del consultorio</label>
+    <input type="tel" id="vTel" maxlength="15" placeholder="Ej: 3001234567">
+    <p class="hint">Es el que verán las familias en el carnet de su peludo, como su veterinario de confianza.</p>
+    <label>Ciudad</label>
+    <input type="text" id="vCiudad" maxlength="60" placeholder="Ej: Medellín">
+
+    <button class="btn" id="btnSolicitar" onclick="solicitar()">Enviar solicitud 🐾</button>
+    <div class="err" id="errSolicitud"></div>
+    <p class="note">Revisamos cada solicitud a mano antes de activarla. Así protegemos a las familias: <b>solo un veterinario de verdad puede registrar en el carnet de un peludo</b>.</p>
+  </div>
+
+  <!-- 3. En revisión -->
+  <div id="pendiente" style="display:none;">
+    <div class="who"><span class="whoEmail">—</span><button onclick="salir()">Salir</button></div>
+    <div class="estado">
+      <div class="ico">⏳</div>
+      <h1 style="margin-top:8px;">Tu solicitud está en revisión</h1>
+      <p class="sub">Revisamos tus datos y te avisamos <b>por correo</b> apenas quede activa. Si es urgente, escríbenos a <b>appmipet@gmail.com</b>.</p>
+    </div>
+    <button class="btn" onclick="abrirClave()">🔑 Crear o cambiar mi contraseña</button>
+    <button class="btn btn-sec" onclick="mostrarSolicitud(true)" style="margin-top:8px;">Corregir mis datos</button>
+  </div>
+
+  <!-- 4. Panel -->
+  <div id="panel" style="display:none;">
+    <div class="who"><span class="whoEmail">—</span><button onclick="salir()">Salir</button></div>
+    <h1 id="saludo">Hola</h1>
+    <p class="sub">Estos son los peludos cuyas familias te autorizaron como su veterinario de confianza.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="nPacientes">0</b><span>Peludos a tu cargo</span></div>
+      <div class="stat"><b id="nMes">0</b><span>Con fecha en 31 días</span></div>
+    </div>
+
+    <h2>Tu enlace</h2>
+    <p class="sub">Cuando una familia crea el carnet de su peludo desde aquí, puede autorizarte con un clic.</p>
+    <div class="enlace">
+      <img id="qrVet" alt="QR de tu enlace">
+      <div class="enlace-info">
+        <div class="enlace-cod">Tu código<strong id="codVet">—</strong></div>
+        <div class="enlace-url" id="urlVet">—</div>
+        <div class="acciones">
+          <button class="chip chip-a" onclick="copiarEnlace()">🔗 Copiar</button>
+          <a class="chip chip-b" id="waVet" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="chip chip-b" id="dlQr" href="#" target="_blank" rel="noopener">⬇️ QR</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Tus pacientes</h2>
+    <input type="search" class="buscar" id="buscar" placeholder="Buscar por nombre del peludo o de la familia" oninput="pintarLista()" style="display:none;">
+    <div id="lista"></div>
+
+    <h2>Tu contraseña</h2>
+    <p class="sub">Para entrar con tu correo y tu contraseña, sin esperar el código.</p>
+    <button class="btn btn-sec" onclick="abrirClave()" style="margin-top:12px;">🔑 Crear o cambiar mi contraseña</button>
+  </div>
+</div>
+
+<!-- Ventana para crear la contraseña -->
+<div class="modal" id="modalClave">
+  <div class="modal-box">
+    <h3>🔑 Tu contraseña</h3>
+    <p class="sub" id="cSub">Así entras con tu correo y tu contraseña, sin esperar el código.</p>
+    <label>Contraseña nueva *</label>
+    <input type="password" id="cClave" autocomplete="new-password" maxlength="72" placeholder="Mínimo 8 caracteres">
+    <label>Repítela *</label>
+    <input type="password" id="cClave2" autocomplete="new-password" maxlength="72" placeholder="Escríbela otra vez">
+    <label class="ver"><input type="checkbox" id="cVer" onchange="verClave(this.checked)"> Mostrar contraseña</label>
+    <p class="hint">Mínimo 8 caracteres. Mejor si mezclas letras y números. No uses tu cédula ni tu celular.</p>
+    <div class="err" id="errClave"></div>
+    <button class="btn" id="btnClave" onclick="guardarClave()">Guardar contraseña</button>
+    <button class="btn btn-sec" onclick="cerrarClave()" style="margin-top:8px;">Ahora no</button>
+  </div>
+</div>
+
+<!-- Ventana para registrar -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="mTitulo">Registrar</h3>
+    <p class="sub" id="mSub"></p>
+
+    <div id="campoVacuna">
+      <label>Vacuna *</label>
+      <select id="mVacuna" onchange="cambioVacuna()"></select>
+      <input type="text" id="mVacunaOtra" maxlength="40" placeholder="Escribe el nombre de la vacuna" style="display:none;margin-top:8px;">
+    </div>
+    <div id="campoProducto">
+      <label>Producto (opcional)</label>
+      <input type="text" id="mProducto" maxlength="60" placeholder="Ej: Canex, NexGard, Drontal">
+    </div>
+
+    <label>Fecha en que la aplicaste *</label>
+    <input type="date" id="mFecha" onchange="sugerir()">
+
+    <label>Próxima fecha</label>
+    <input type="date" id="mProxima">
+    <p class="hint" id="mHint">La calculamos con el esquema de Kolita. Puedes cambiarla.</p>
+
+    <div class="err" id="errModal"></div>
+    <button class="btn" id="btnGuardar" onclick="guardar()">Guardar en su carnet 💚</button>
+    <button class="btn btn-sec" onclick="cerrarModal()" style="margin-top:8px;">Cancelar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// KOLITA · PANEL DE VETERINARIOS
+//
+// Qué ve y qué puede hacer el veterinario lo decide la base de datos,
+// no esta página. Aquí solo se muestra lo que el servidor devuelve:
+//   · solo los peludos cuyas familias lo autorizaron,
+//   · nunca el correo ni el celular de la familia,
+//   · solo puede AGREGAR vacunas y desparasitaciones.
+//
+// INGRESO: los veterinarios entran con correo y contraseña. La cuenta nace
+// con un código al correo (así se comprueba que el correo es suyo) y luego
+// crea su contraseña. Si la olvida, entra con un código y la cambia.
+// Las familias siguen entrando solo con código (esto no las toca).
+// ═══════════════════════════════════════════════════════════════════
+var KOLITA_WEB = 'https://kolita.co';
+var SPECIES_EMOJI = { perro:'🐶', gato:'🐱', conejo:'🐰', ave:'🐦', otro:'🐾' };
+var VACUNAS = {
+  perro: ['Puppy (primera)', 'Pentavalente', 'Rabia', 'Tos de perreras'],
+  gato:  ['Triple felina', 'Rabia', 'Leucemia felina'],
+  otro:  ['Rabia']
+};
+
+var cli = null;
+var pacientes = [];
+var actual = null;      // el peludo sobre el que se está registrando
+var modoModal = '';     // 'vacuna' o 'desparasitacion'
+
+function qs(id){ return document.getElementById(id); }
+function ocultarTodo(){
+  ['cargando','loginBox','solicitud','pendiente','panel'].forEach(function(id){ qs(id).style.display = 'none'; });
+}
+
+// ── Arranque ─────────────────────────────────────────────────────
+async function iniciar(){
+  cli = KolitaAuth.client;
+  var sesion = await KolitaAuth.sesionActual();
+  if(!sesion) return mostrarLogin();
+  abrir();
+}
+
+// Dos caminos visibles desde el primer momento: inscribirse o entrar.
+//   · Inscribirme: código al correo (comprueba que el correo es suyo).
+//   · Entrar: correo y contraseña. Si la olvidó o aún no tiene, código.
+var modoEntrada = 'nuevo';
+var entroConCodigo = false;   // si entró con código, le ofrecemos crear contraseña
+function mostrarLogin(modo){
+  ocultarTodo();
+  if(modo) modoEntrada = modo;
+  var nuevo = modoEntrada === 'nuevo';
+  var caja = qs('loginBox');
+  caja.style.display = 'block';
+  caja.innerHTML = '';
+
+  var tabs = document.createElement('div');
+  tabs.className = 'tabs';
+  [['nuevo', 'Soy nuevo · Inscribirme'], ['viejo', 'Ya estoy inscrito · Entrar']].forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab' + (modoEntrada === t[0] ? ' active' : '');
+    b.textContent = t[1];
+    b.onclick = function(){ mostrarLogin(t[0]); };
+    tabs.appendChild(b);
+  });
+  caja.appendChild(tabs);
+
+  var cont = document.createElement('div');
+  caja.appendChild(cont);
+  if(!nuevo) return montarClave(cont);
+
+  KolitaLogin.montar(cont, {
+    icono: '🩺',
+    titulo: 'Únete a Kolita como veterinario',
+    subtitulo: 'Paso 1 de 2: confirma tu correo con un código que te enviamos. En el paso 2 llenas tus datos y creas tu contraseña.',
+    crearSiNoExiste: true,
+    nota: 'Es gratis. Revisamos cada inscripción a mano para proteger a las familias, y te avisamos por correo cuando quede activa.',
+    alEntrar: function(){ entroConCodigo = true; abrir(); }
+  });
+
+  var lista = document.createElement('ul');
+  lista.className = 'beneficios';
+  ['Todos los peludos que atiendes, en una sola lista',
+   'Registras vacunas y desparasitaciones en segundos',
+   'La familia recibe el aviso por correo, sin que tú hagas nada',
+   'Cada mes, la lista de quién necesita volver a consulta'
+  ].forEach(function(t){ var li = document.createElement('li'); li.textContent = t; lista.appendChild(li); });
+  // Va justo debajo del título, antes del campo del correo.
+  var sub = cont.querySelector('.kl-sub');
+  sub.parentNode.insertBefore(lista, sub.nextSibling);
+}
+
+// Entrar con correo y contraseña.
+function montarClave(cont){
+  cont.innerHTML = '';
+  function el(tag, cls, txt){ var n = document.createElement(tag); if(cls) n.className = cls; if(txt != null) n.textContent = txt; return n; }
+
+  var ico = el('div', '', '🔑'); ico.style.cssText = 'font-size:38px;text-align:center;';
+  var h = el('h1', '', 'Entra a tu panel'); h.style.cssText = 'text-align:center;margin-top:8px;font-size:21px;';
+  var sub = el('p', 'sub', 'Con tu correo y tu contraseña.'); sub.style.textAlign = 'center';
+
+  var lC = el('label', '', 'Tu correo');
+  var inC = el('input'); inC.type = 'email'; inC.autocomplete = 'email'; inC.inputMode = 'email'; inC.placeholder = 'tucorreo@gmail.com';
+  var lK = el('label', '', 'Tu contraseña');
+  var inK = el('input'); inK.type = 'password'; inK.autocomplete = 'current-password'; inK.maxLength = 72; inK.placeholder = '••••••••';
+  var ver = el('label', 'ver'); var chk = el('input'); chk.type = 'checkbox';
+  chk.onchange = function(){ inK.type = chk.checked ? 'text' : 'password'; };
+  ver.appendChild(chk); ver.appendChild(document.createTextNode(' Mostrar contraseña'));
+  var btn = el('button', 'btn', 'Entrar 🐾');
+  var err = el('div', 'err');
+  var olvido = el('button', 'lnk', '¿Olvidaste tu contraseña o aún no la has creado? Entra con un código al correo →');
+
+  [ico, h, sub, lC, inC, lK, inK, ver, btn, err, olvido].forEach(function(n){ cont.appendChild(n); });
+
+  async function entrar(){
+    err.classList.remove('show');
+    function falla(m){ err.textContent = m; err.classList.add('show'); }
+    var correo = KolitaAuth.limpiarCorreo(inC.value);
+    if(!KolitaAuth.correoValido(correo)) return falla('Escribe un correo válido, por ejemplo tucorreo@gmail.com');
+    if(!inK.value) return falla('Escribe tu contraseña.');
+    btn.disabled = true; btn.textContent = 'Entrando…';
+    var r;
+    try{ r = await cli.auth.signInWithPassword({ email: correo, password: inK.value }); }
+    catch(e){ r = { error: e }; }
+    btn.disabled = false; btn.textContent = 'Entrar 🐾';
+    if(r.error){
+      var m = String(r.error.message || '').toLowerCase();
+      if(m.indexOf('invalid') !== -1) return falla('Correo o contraseña incorrectos. Si aún no has creado tu contraseña, entra con un código al correo (abajo).');
+      if(m.indexOf('rate') !== -1 || m.indexOf('too many') !== -1) return falla('Hiciste varios intentos muy seguido. Espera un minuto e intenta de nuevo.');
+      return falla(KolitaAuth.mensajeDeError(r.error));
+    }
+    entroConCodigo = false;
+    abrir();
+  }
+  btn.onclick = entrar;
+  inK.onkeydown = function(e){ if(e.key === 'Enter') entrar(); };
+  inC.onkeydown = function(e){ if(e.key === 'Enter') inK.focus(); };
+
+  olvido.onclick = function(){
+    KolitaLogin.montar(cont, {
+      icono: '📬',
+      titulo: 'Entra con un código',
+      subtitulo: 'Te enviamos un código al correo. Al entrar, creas o cambias tu contraseña.',
+      crearSiNoExiste: false,
+      alEntrar: function(){ entroConCodigo = true; abrir(); }
+    });
+    var volver = el('button', 'lnk', '← Entrar con contraseña');
+    volver.onclick = function(){ montarClave(cont); };
+    cont.appendChild(volver);
+  };
+  setTimeout(function(){ inC.focus(); }, 60);
+}
+
+async function abrir(){
+  ocultarTodo();
+  qs('cargando').style.display = 'block';
+  var correo = await KolitaAuth.correoDeSesion();
+  document.querySelectorAll('.whoEmail').forEach(function(el){ el.textContent = '👤 ' + (correo || ''); });
+
+  var r = await cli.rpc('vet_mi_perfil');
+  qs('cargando').style.display = 'none';
+  if(r.error){ return aviso('⚠️ No pudimos conectar. Intenta de nuevo.'); }
+
+  var perfil = (r.data || [])[0];
+  if(!perfil) return mostrarSolicitud(false);
+  if(!perfil.aprobado){
+    rellenarSolicitud(perfil);
+    qs('pendiente').style.display = 'block';
+    ofrecerClave();
+    return;
+  }
+  ofrecerClave();
+  abrirPanel(perfil);
+}
+
+// ── Inscripción ──────────────────────────────────────────────────
+var tipoVet = '';
+function elegirTipo(t){
+  tipoVet = t;
+  document.querySelectorAll('.tipo-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tipo') === t); });
+  var clinica = t === 'clinica';
+  qs('campoMatricula').style.display = (t === 'medico' || clinica) ? 'block' : 'none';
+  qs('campoDonde').style.display = (t === 'auxiliar' || clinica) ? 'block' : 'none';
+  // Clínica: la cuenta es de la veterinaria y responde un médico con matrícula.
+  qs('notaClinica').style.display = clinica ? 'block' : 'none';
+  qs('lblMatricula').textContent = clinica ? 'Matrícula profesional del médico veterinario responsable *' : 'Número de matrícula profesional *';
+  qs('lblDonde').textContent = clinica ? 'Nombre del médico veterinario responsable *' : '¿Dónde trabajas o con qué veterinario? *';
+  qs('vDonde').placeholder = clinica ? 'Ej: Dra. Laura Ríos' : 'Ej: Clínica Patitas, con la Dra. Ríos';
+  qs('lblNombre').textContent = clinica ? 'Nombre de la veterinaria *' : 'Tu nombre o el de tu veterinaria *';
+  qs('vNombre').placeholder = clinica ? 'Ej: Clínica Veterinaria Patitas' : 'Ej: Mario Ruiz · Vacunación a domicilio';
+}
+
+function rellenarSolicitud(p){
+  if(p.tipo) elegirTipo(p.tipo);
+  qs('vMatricula').value = p.matricula || '';
+  qs('vDonde').value = p.donde_trabaja || '';
+  qs('vNombre').value = p.nombre || '';
+  qs('vTel').value = p.telefono || '';
+  qs('vCiudad').value = p.ciudad || '';
+}
+function mostrarSolicitud(){
+  ocultarTodo();
+  qs('solicitud').style.display = 'block';
+  qs('vNombre').focus();
+}
+
+async function solicitar(){
+  var err = qs('errSolicitud'); err.classList.remove('show');
+  var nombre = qs('vNombre').value.trim();
+  function falla(m){ err.textContent = m; err.classList.add('show'); }
+  if(!tipoVet) return falla('Dinos si inscribes una clínica, o si eres médico veterinario o auxiliar.');
+  if(tipoVet === 'clinica' && qs('vMatricula').value.trim().length < 3) return falla('Escribe la matrícula profesional del médico veterinario responsable.');
+  if(tipoVet === 'clinica' && qs('vDonde').value.trim().length < 3) return falla('Escribe el nombre del médico veterinario responsable.');
+  if(tipoVet === 'medico' && qs('vMatricula').value.trim().length < 3) return falla('Escribe tu número de matrícula profesional.');
+  if(tipoVet === 'auxiliar' && qs('vDonde').value.trim().length < 3) return falla('Cuéntanos dónde trabajas o con qué veterinario.');
+  if(nombre.length < 3) return falla(tipoVet === 'clinica' ? 'Escribe el nombre de la veterinaria.' : 'Escribe tu nombre o el de tu veterinaria.');
+  var b = qs('btnSolicitar'); b.disabled = true; b.textContent = 'Enviando…';
+  var r = await cli.rpc('vet_solicitar', {
+    p_nombre: nombre, p_telefono: qs('vTel').value.trim(), p_ciudad: qs('vCiudad').value.trim(),
+    p_tipo: tipoVet,
+    p_matricula: (tipoVet === 'medico' || tipoVet === 'clinica') ? qs('vMatricula').value.trim() : null,
+    p_donde: (tipoVet === 'auxiliar' || tipoVet === 'clinica') ? qs('vDonde').value.trim() : null
+  });
+  b.disabled = false; b.textContent = 'Enviar solicitud 🐾';
+  if(r.error){ return falla(limpiarError(r.error)); }
+
+  // Avisarle a Kolita de una vez (si esto falla, el robot lo hace en la
+  // siguiente hora: la solicitud ya quedó guardada).
+  try{
+    fetch(KolitaAuth.SUPABASE_URL + '/functions/v1/veterinarios', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + KolitaAuth.SUPABASE_KEY },
+      body: JSON.stringify({ modo: 'solicitudes' })
+    }).catch(function(){});
+  }catch(e){}
+  abrir();
+}
+
+// ── Panel ────────────────────────────────────────────────────────
+async function abrirPanel(perfil){
+  ocultarTodo();
+  qs('panel').style.display = 'block';
+  // "Dra. Paula Gómez" → "Hola, Dra. Paula"; "Mario Ruiz" → "Hola, Mario"
+  var partes = perfil.nombre.split(/[\s·]+/).filter(Boolean);
+  var corto = /^(dr|dra|doctor|doctora)\.?$/i.test(partes[0] || '') ? partes.slice(0, 2).join(' ') : partes[0];
+  qs('saludo').textContent = 'Hola, ' + corto + ' 🩺';
+  qs('codVet').textContent = perfil.codigo;
+
+  var url = KOLITA_WEB + '/registro.html?vet=' + encodeURIComponent(perfil.codigo);
+  qs('urlVet').textContent = url.replace('https://', '');
+  var qr = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&ecc=M&data=' + encodeURIComponent(url) + '&color=3F5737&bgcolor=FFFFFF';
+  qs('qrVet').src = qr.replace('600x600', '200x200');
+  qs('dlQr').href = qr + '&download=1';
+  qs('waVet').href = 'https://wa.me/?text=' + encodeURIComponent(
+    '¡Hola! Te comparto el enlace para crear gratis el carnet digital de tu peludo en Kolita. ' +
+    'Así quedo como tu veterinario de confianza y te llegan los recordatorios de vacunas 🐾\n' + url);
+  window._urlVet = url;
+
+  await cargarPacientes();
+}
+
+async function cargarPacientes(){
+  var r = await cli.rpc('vet_mis_pacientes');
+  if(r.error){ return aviso('⚠️ No pudimos cargar tus pacientes.'); }
+  pacientes = r.data || [];
+
+  var en31 = pacientes.filter(function(p){
+    return dentroDe(p.proxima_vacuna, 31) || dentroDe(p.proxima_desparasitacion, 31);
+  }).length;
+  qs('nPacientes').textContent = pacientes.length;
+  qs('nMes').textContent = en31;
+  qs('buscar').style.display = pacientes.length > 5 ? 'block' : 'none';
+  pintarLista();
+}
+
+function pintarLista(){
+  var lista = qs('lista');
+  lista.innerHTML = '';
+  var filtro = qs('buscar').value.trim().toLowerCase();
+  var visibles = pacientes.filter(function(p){
+    return !filtro || (p.nombre || '').toLowerCase().indexOf(filtro) !== -1
+                   || (p.familia || '').toLowerCase().indexOf(filtro) !== -1;
+  });
+
+  if(pacientes.length === 0){
+    var v = document.createElement('div');
+    v.className = 'vacio';
+    v.textContent = 'Todavía no tienes peludos a tu cargo. Comparte tu enlace con las familias que atiendes: cuando creen el carnet desde ahí y te autoricen, aparecen aquí.';
+    lista.appendChild(v);
+    return;
+  }
+  if(visibles.length === 0){
+    var n = document.createElement('div');
+    n.className = 'vacio'; n.textContent = 'Ningún peludo coincide con esa búsqueda.';
+    lista.appendChild(n);
+    return;
+  }
+  visibles.forEach(function(p){ lista.appendChild(tarjeta(p)); });
+}
+
+// Todo con createElement + textContent: lo que escribió una familia nunca
+// se pega como HTML.
+function tarjeta(p){
+  var card = document.createElement('div');
+  card.className = 'pet';
+
+  var top = document.createElement('div');
+  top.className = 'pet-top';
+  if(p.foto && /^https:\/\//i.test(p.foto)){
+    var img = document.createElement('img');
+    img.className = 'pet-photo'; img.alt = ''; img.src = p.foto;
+    top.appendChild(img);
+  }else{
+    var ph = document.createElement('div');
+    ph.className = 'pet-photo-ph';
+    ph.textContent = SPECIES_EMOJI[(p.especie || '').toLowerCase()] || '🐾';
+    top.appendChild(ph);
+  }
+  var info = document.createElement('div');
+  var nm = document.createElement('div');
+  nm.className = 'pet-name'; nm.textContent = p.nombre || 'Sin nombre';
+  var sb = document.createElement('div');
+  sb.className = 'pet-sub';
+  sb.textContent = [cap(p.especie), p.raza, edad(p.nacimiento), p.familia ? 'Familia ' + p.familia : '']
+                     .filter(Boolean).join(' · ');
+  info.appendChild(nm); info.appendChild(sb);
+  top.appendChild(info);
+  card.appendChild(top);
+
+  var fechas = document.createElement('div');
+  fechas.className = 'fechas';
+  fechas.appendChild(cajaFecha('Próxima vacuna', p.proxima_vacuna));
+  fechas.appendChild(cajaFecha('Próx. desparasitación', p.proxima_desparasitacion));
+  card.appendChild(fechas);
+
+  var acts = document.createElement('div');
+  acts.className = 'acciones';
+  var bv = document.createElement('button');
+  bv.className = 'chip chip-a'; bv.textContent = '💉 Vacuna';
+  bv.onclick = function(){ abrirModal(p, 'vacuna'); };
+  var bd = document.createElement('button');
+  bd.className = 'chip chip-b'; bd.textContent = '🐛 Desparasitación';
+  bd.onclick = function(){ abrirModal(p, 'desparasitacion'); };
+  acts.appendChild(bv); acts.appendChild(bd);
+  card.appendChild(acts);
+  return card;
+}
+
+function cajaFecha(titulo, iso){
+  var d = document.createElement('div');
+  d.className = 'fecha';
+  var s = document.createElement('small'); s.textContent = titulo;
+  var b = document.createElement('b'); b.textContent = iso ? fechaCorta(iso) : 'Sin fecha';
+  d.appendChild(s); d.appendChild(b);
+  if(iso){
+    var dias = diasHasta(iso);
+    var i = document.createElement('i');
+    if(dias < 0)       { i.textContent = 'Vencida'; d.classList.add('pronto'); }
+    else if(dias === 0){ i.textContent = 'Hoy'; d.classList.add('pronto'); }
+    else if(dias <= 7) { i.textContent = 'En ' + dias + (dias === 1 ? ' día' : ' días'); d.classList.add('pronto'); }
+    else               { i.textContent = 'En ' + dias + ' días'; }
+    d.appendChild(i);
+  }
+  return d;
+}
+
+// ── Registrar vacuna o desparasitación ───────────────────────────
+function abrirModal(p, modo){
+  actual = p; modoModal = modo;
+  qs('errModal').classList.remove('show');
+  var esVac = modo === 'vacuna';
+  qs('mTitulo').textContent = (esVac ? '💉 Vacuna de ' : '🐛 Desparasitación de ') + (p.nombre || 'peludo');
+  qs('mSub').textContent = 'Queda guardado en su carnet y a la familia le llega el aviso por correo.';
+  qs('campoVacuna').style.display = esVac ? 'block' : 'none';
+  qs('campoProducto').style.display = esVac ? 'none' : 'block';
+
+  if(esVac){
+    var sel = qs('mVacuna'); sel.innerHTML = '';
+    var esp = (p.especie || '').toLowerCase();
+    var lista = VACUNAS[esp] || VACUNAS.otro;
+    lista.concat(['Otra…']).forEach(function(n){
+      var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o);
+    });
+    qs('mVacunaOtra').value = ''; qs('mVacunaOtra').style.display = 'none';
+  }else{
+    qs('mProducto').value = '';
+  }
+
+  var hoy = hoyISO();
+  qs('mFecha').value = hoy;
+  qs('mFecha').max = hoy;
+  qs('mProxima').value = '';
+  qs('modal').classList.add('show');
+  sugerir();
+}
+function cerrarModal(){ qs('modal').classList.remove('show'); actual = null; }
+qs('modal').addEventListener('click', function(e){ if(e.target === this) cerrarModal(); });
+
+function cambioVacuna(){
+  var otra = qs('mVacuna').value === 'Otra…';
+  qs('mVacunaOtra').style.display = otra ? 'block' : 'none';
+  if(otra) qs('mVacunaOtra').focus();
+}
+
+// Pide al servidor la próxima fecha según el esquema de Mario.
+async function sugerir(){
+  if(!actual || !qs('mFecha').value) return;
+  var fn = modoModal === 'vacuna' ? 'kolita_sugerir_proxima_vacuna' : 'kolita_sugerir_proxima_desparasitacion';
+  var r = await cli.rpc(fn, {
+    p_especie: actual.especie, p_nacimiento: actual.nacimiento, p_fecha: qs('mFecha').value
+  });
+  if(!r.error && r.data) qs('mProxima').value = r.data;
+}
+
+async function guardar(){
+  var err = qs('errModal'); err.classList.remove('show');
+  var fecha = qs('mFecha').value;
+  var prox = qs('mProxima').value || null;
+  if(!fecha){ err.textContent = 'Escribe la fecha en que la aplicaste.'; err.classList.add('show'); return; }
+
+  var b = qs('btnGuardar'); b.disabled = true; b.textContent = 'Guardando…';
+  var r;
+  if(modoModal === 'vacuna'){
+    var nombre = qs('mVacuna').value === 'Otra…' ? qs('mVacunaOtra').value.trim() : qs('mVacuna').value;
+    if(!nombre){
+      b.disabled = false; b.textContent = 'Guardar en su carnet 💚';
+      err.textContent = 'Escribe el nombre de la vacuna.'; err.classList.add('show'); return;
+    }
+    r = await cli.rpc('vet_registrar_vacuna', {
+      p_pet_id: actual.pet_id, p_vacuna: nombre, p_fecha: fecha, p_proxima: prox
+    });
+  }else{
+    r = await cli.rpc('vet_registrar_desparasitacion', {
+      p_pet_id: actual.pet_id, p_producto: qs('mProducto').value.trim(), p_fecha: fecha, p_proxima: prox
+    });
+  }
+  b.disabled = false; b.textContent = 'Guardar en su carnet 💚';
+  if(r.error){ err.textContent = limpiarError(r.error); err.classList.add('show'); return; }
+
+  if(typeof gtag === 'function') gtag('event', 'vet_registro', { tipo: modoModal });
+  var nombrePeludo = actual.nombre;
+  cerrarModal();
+  aviso('✅ Guardado. A la familia de ' + nombrePeludo + ' le llega el aviso.');
+  cargarPacientes();
+}
+
+// ── Contraseña ───────────────────────────────────────────────────
+// Si entró con código (inscripción nueva u "olvidé mi contraseña"), le
+// ofrecemos crearla de una vez. Puede decir "Ahora no".
+function ofrecerClave(){
+  if(!entroConCodigo) return;
+  entroConCodigo = false;
+  abrirClave('Crea tu contraseña y la próxima vez entras con tu correo y tu contraseña, sin esperar el código.');
+}
+function abrirClave(texto){
+  qs('cSub').textContent = typeof texto === 'string' ? texto : 'Así entras con tu correo y tu contraseña, sin esperar el código.';
+  qs('cClave').value = ''; qs('cClave2').value = '';
+  qs('cVer').checked = false; verClave(false);
+  qs('errClave').classList.remove('show');
+  qs('modalClave').classList.add('show');
+  setTimeout(function(){ qs('cClave').focus(); }, 60);
+}
+function cerrarClave(){ qs('modalClave').classList.remove('show'); }
+qs('modalClave').addEventListener('click', function(e){ if(e.target === this) cerrarClave(); });
+function verClave(si){ qs('cClave').type = qs('cClave2').type = si ? 'text' : 'password'; }
+
+async function guardarClave(){
+  var err = qs('errClave'); err.classList.remove('show');
+  function falla(m){ err.textContent = m; err.classList.add('show'); }
+  var c1 = qs('cClave').value, c2 = qs('cClave2').value;
+  if(c1.length < 8) return falla('Usa mínimo 8 caracteres.');
+  if(c1 !== c2) return falla('Las dos contraseñas no coinciden. Escríbelas otra vez.');
+  var b = qs('btnClave'); b.disabled = true; b.textContent = 'Guardando…';
+  var r;
+  try{ r = await cli.auth.updateUser({ password: c1 }); }
+  catch(e){ r = { error: e }; }
+  b.disabled = false; b.textContent = 'Guardar contraseña';
+  if(r.error){
+    var m = String(r.error.message || '').toLowerCase();
+    if(m.indexOf('different') !== -1) return falla('Esa ya es tu contraseña actual.');
+    if(m.indexOf('reauth') !== -1 || m.indexOf('recent') !== -1) return falla('Por seguridad, sal y vuelve a entrar con un código al correo. Luego cambias tu contraseña.');
+    if(m.indexOf('weak') !== -1 || m.indexOf('characters') !== -1 || m.indexOf('least') !== -1) return falla('Esa contraseña es muy débil. Usa mínimo 8 caracteres, con letras y números.');
+    if(m.indexOf('session') !== -1 || m.indexOf('jwt') !== -1) return falla('Se cerró tu sesión. Sal y vuelve a entrar.');
+    return falla('No pudimos guardarla. Intenta de nuevo.');
+  }
+  if(typeof gtag === 'function') gtag('event', 'vet_crear_clave');
+  cerrarClave();
+  aviso('✅ Listo. La próxima vez entra con tu correo y tu contraseña.');
+}
+
+// ── Utilidades ───────────────────────────────────────────────────
+function copiarEnlace(){
+  navigator.clipboard.writeText(window._urlVet).then(function(){ aviso('✅ Enlace copiado'); })
+    .catch(function(){ aviso('⚠️ No se pudo copiar'); });
+}
+async function salir(){
+  await KolitaAuth.salir();
+  mostrarLogin();
+}
+function limpiarError(e){
+  // Los mensajes de las funciones del servidor ya vienen en español claro.
+  var m = String((e && e.message) || '');
+  if(/permission denied|JWT|not authorized/i.test(m)) return 'Se cerró tu sesión. Sal y vuelve a entrar.';
+  return m || 'Algo salió mal. Intenta de nuevo.';
+}
+function hoyISO(){
+  var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+}
+function diasHasta(iso){
+  var a = new Date(hoyISO() + 'T12:00:00'), b = new Date(iso + 'T12:00:00');
+  return Math.round((b - a) / 86400000);
+}
+function dentroDe(iso, dias){ if(!iso) return false; var d = diasHasta(iso); return d >= 0 && d <= dias; }
+function fechaCorta(iso){
+  var m = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var d = new Date(iso + 'T12:00:00');
+  return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
+}
+function edad(iso){
+  if(!iso) return '';
+  var dias = diasHasta(iso) * -1;
+  if(dias < 0) return '';
+  if(dias < 60) return Math.floor(dias / 7) + ' semanas';
+  if(dias < 365) return Math.floor(dias / 30.4) + ' meses';
+  var a = Math.floor(dias / 365.25);
+  return a + (a === 1 ? ' año' : ' años');
+}
+function cap(s){ s = s || ''; return s.charAt(0).toUpperCase() + s.slice(1); }
+function aviso(msg){
+  var t = qs('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3200);
+}
+
+iniciar();
+</script>
+</body>
+</html>
